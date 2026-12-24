@@ -1025,8 +1025,19 @@ const views=[
  ['東彎 · 俯看分道',12,-8,-2.32,-.86,28],
  ['西彎 · 俯看分道',-14,-8,2.32,-.86,28]]
 const picker=document.querySelector('select')
-// Preserve the saved numeric view IDs while putting the new route first.
-for(const i of [...views.keys()].sort((a,b)=>Number(b>=32)-Number(a>=32)))picker.add(new Option(views[i][0],i))
+// Keep numeric IDs stable for saved views and automated comparisons.
+const viewGroups=[
+ ['圖書館廣場',[32,33,34,35]],
+ ['操場與跑道',[0,1,2,3,10,12,15,16,18,20,36,37,38,39]],
+ ['入口與穿堂',[11,14,17,19,31]],
+ ['沿街觀察',[4,5,6,7,8,9,30]],
+ ['校舍與屋頂',[13,21,22,23,24,25,26,27,28,29]]
+]
+for(const [name,ids] of viewGroups){
+ const group=document.createElement('optgroup');group.label=name
+ for(const i of ids)group.append(new Option(views[i][0],i))
+ picker.append(group)
+}
 picker.onchange=()=>{
  const [title,a,b,c,d,h]=views[+picker.value]
  lookout=h||0;x=a;z=b;yaw=c;pitch=d

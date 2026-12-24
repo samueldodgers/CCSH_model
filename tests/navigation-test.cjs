@@ -21,5 +21,8 @@ const {chromium}=require('playwright-core')
   assert.equal(await page.locator('#mode').innerText(),'鳥瞰','select focus does not toggle view')
   assert.equal(await page.locator('#help summary').innerText(),'操作說明')
   assert.equal(await page.locator('#pad [aria-label="向右轉"]').count(),1)
+  const ids=await page.locator('select option:not([disabled])').evaluateAll(options=>options.map(o=>Number(o.value)))
+  assert.equal(new Set(ids).size,ids.length,'view IDs are unique')
+  assert.deepEqual(ids.toSorted((a,b)=>a-b),Array.from({length:40},(_,i)=>i),'all saved views remain available')
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1})
