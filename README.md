@@ -1,4 +1,6 @@
-# 家齊高中校園漫遊 v0.20
+# 家齊高中校園漫遊 v0.21
+
+[迭代路線圖](knowledge/plan.md) · [建模經驗](knowledge/experience.md)
 
 [開啟線上校園](https://timcsy.github.io/CCSH_model/)　·　[部署紀錄](https://github.com/timcsy/CCSH_model/actions/workflows/pages.yml)
 
@@ -148,3 +150,7 @@ node scripts/audit.cjs 由 src/main.js 重新產生修正後俯視，node script
 ## v0.20 六道與南側延伸直道
 取代 v0.19 的四道假設。[百年校慶儀隊照](https://www.ccsh.tn.edu.tw/upload/ccsh儀隊-20260305095547.jpg)、[校慶空拍約 00:10](https://www.youtube.com/watch?v=pVvVft25980&t=9s)可辨認東彎的分道線，最內側灰色排水蓋另計。校方[115 年運動會抽籤結果](https://www.ccsh.tn.edu.tw/01_news_view.aspx?news=20261102122035786)女子 400 公尺有一組實排六道。校方[操場照片](https://www.ccsh.tn.edu.tw/upload/英文封面.jpg)及[03:48–03:49](https://www.youtube.com/watch?v=pVvVft25980&t=228s)可見西彎和忠孝樓前延伸鋪面。兩側都保留連續彎道，直道白線沿南側越過切點，北側沒有足夠證據增設。未據此認定直道賽程或起終點。
 以 91 × 42.6 公尺外框估算，暫設外緣半徑 21.3 公尺、分道間距 1.03 公尺，南側鋪面從模型 x=-46 到 x=41，並非實測。保留兩全場及兩半場，微調東側半場位置避免壓線。node tests/track-test.cjs 檢查 2 × 181 × 7 個弧線位置及直道三個橫切面，node scripts/track-views.cjs 輸出操場及新增三視角。九區疊合頁可切換 v0.19、v0.20。
+
+## v0.21 漫遊操作
+
+使用 Q / E 或觸控轉向按鈕左右環顧。操作說明可在畫面左側展開。選單使用原生鍵盤操作，切換到背景時會清除移動按鍵狀態。新增轉向與焦點測試，並建立迭代紀錄。

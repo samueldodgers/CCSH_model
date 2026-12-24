@@ -10,8 +10,9 @@ select{position:fixed;left:18px;top:105px;background:#153a37ef;color:white;borde
 .air .tag{display:block;position:fixed;transform:translate(-50%,-50%);pointer-events:none;background:#123732e8;border:1px solid #ffffff65;color:#fff9df;border-radius:5px;font:600 clamp(10px,1.4vw,14px) system-ui;padding:3px 5px;white-space:nowrap}
 .noNames .tag{display:none}
 @media(max-width:700px),(max-height:510px){.air .tag{font-size:10px;padding:1px 2px}.tag:nth-last-child(9),.tag:nth-last-child(5),.tag:nth-last-child(2){writing-mode:vertical-rl}}
-</style><button id="names">隱藏樓名</button><button id="angle">切換斜視</button><header><small>CCSH　/　臺南　·　v0.20 估模</small>家齊高中　校園漫遊</header>
+#help{position:fixed;left:18px;top:151px;background:#102e2de8;border-radius:10px;padding:8px 12px;max-width:250px}#help summary{cursor:pointer}#help p{margin:8px 0;line-height:1.5}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #ffda55;outline-offset:2px}#pad .turn{font-size:15px}.air #help{display:none}
+</style><button id="names">隱藏樓名</button><button id="angle">切換斜視</button><header><small>CCSH　/　臺南　·　v0.21 估模</small>家齊高中　校園漫遊</header>
 <aside><canvas id="map" width="208" height="160"></canvas></aside>
-<select aria-label="校內與沿街視角"><option disabled selected>校內與沿街視角</option></select><footer><button id="mode">鳥瞰</button><button>校門</button><button>操場</button><button>信義樓</button><button>仁愛樓</button><div id="hint">WASD 或方向鍵移動　·　拖曳環顧　·　Shift 快走　·　M 切換鳥瞰</div></footer>
-<div id="pad"><button data-k="KeyW">↑</button><br><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
+<select aria-label="校內與沿街視角"><option disabled selected>校內與沿街視角</option></select><details id="help"><summary>操作說明</summary><p>WASD 或方向鍵移動，Q / E 左右轉向，Shift 快走，M 切換鳥瞰。拖曳畫面可環顧。觸控裝置可使用方向與轉向按鈕。</p></details><footer><button id="mode">鳥瞰</button><button>校門</button><button>操場</button><button>信義樓</button><button>仁愛樓</button><div id="hint">WASD 或方向鍵移動　·　Q / E 轉向　·　拖曳環顧　·　Shift 快走　·　M 切換鳥瞰</div></footer>
+<div id="pad"><button class="turn" aria-label="向左轉" data-k="KeyQ">↶</button><button aria-label="前進" data-k="KeyW">↑</button><button class="turn" aria-label="向右轉" data-k="KeyE">↷</button><br><button aria-label="向左移動" data-k="KeyA">←</button><button aria-label="後退" data-k="KeyS">↓</button><button aria-label="向右移動" data-k="KeyD">→</button></div>
 <script src="campus.js"></script></html>

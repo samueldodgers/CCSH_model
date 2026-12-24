@@ -1062,9 +1062,14 @@ document.querySelectorAll('footer button:not(#mode)').forEach((b,i)=>b.onclick=(
  lookout=0;[x,z,yaw,pitch]=[[gate,77,0,.27],[-2,26,0,.04],[0,-15,0,.25],[36,4,-Math.PI/2,.23]][i]
  if(topView)toggle()
 })
-onkeydown=e=>{keys[e.code]=true;if(e.code==='KeyM'&&!e.repeat)toggle()}
+onkeydown=e=>{
+ if(e.target instanceof Element&&e.target.closest('select,input,textarea,[contenteditable="true"],summary'))return
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE'].includes(e.code))e.preventDefault()
+ keys[e.code]=true;if(e.code==='KeyM'&&!e.repeat)toggle()
+}
 onkeyup=e=>keys[e.code]=false
 onblur=()=>{keys={};drag=null}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys={};drag=null}})
 for(const b of document.querySelectorAll('#pad button')){
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[b.dataset.k]=true}
  b.onlostpointercapture=()=>keys[b.dataset.k]=false
@@ -1078,6 +1083,8 @@ function free(u,v){return Math.abs(u)<98&&v>-79&&v<81&&!walls.some(([i,j,w,d,dia
 let last=performance.now(),previousFrame
 function frame(now){
  const dt=Math.min(.075,(now-last)/1000);last=now
+ const turn=Number(!!keys.KeyQ)-Number(!!keys.KeyE)
+ if(!topView)yaw+=turn*dt*1.8
  const f=Number(!!(keys.KeyW||keys.ArrowUp))-Number(!!(keys.KeyS||keys.ArrowDown)),s=Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft))
  const speed=dt*(keys.ShiftLeft||keys.ShiftRight?10:4.8)/Math.max(1,Math.hypot(f,s))
  const dx=speed*(s*Math.cos(yaw)-f*Math.sin(yaw)),dz=speed*(-f*Math.cos(yaw)-s*Math.sin(yaw))
