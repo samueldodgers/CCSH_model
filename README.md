@@ -2,6 +2,14 @@
 
 [迭代路線圖](knowledge/plan.md) · [建模經驗](knowledge/experience.md) · [待確認決策](knowledge/decision.md)
 
+## 校園冒險
+
+開啟 `index.html` 後按「校園冒險」。使用方向鍵、WASD 或畫面按鈕移動，E 調查附近地點，F 躲藏一回合。教官每回合巡邏，進入視線會觸發課業對戰。
+
+搜尋三處地點找到全校唯一的化學講義，取得電梯卡後搭電梯到二樓，並在圍牆領取外送。完成任務後到校門挑戰終點教官。外食單、課內卷與妙妙卷會消耗，講義與電梯卡可重複出牌。整理筆記可恢復專注，離開一般對戰會退回起點並扣除專注。關閉冒險視窗可保留本次進度，重新整理頁面會重置。冒險地圖為遊戲示意。
+
+修改遊戲規則可參考 `src/campus-game.js`，介面在 `src/game-ui.js`。執行 `npm run build:pages` 更新離線版本，並以 `npm test` 驗證。
+
 [開啟線上校園](https://timcsy.github.io/CCSH_model/)　·　[部署紀錄](https://github.com/timcsy/CCSH_model/actions/workflows/pages.yml)
 
 ## 建模工作區

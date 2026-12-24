@@ -15,4 +15,41 @@ select{position:fixed;left:18px;top:105px;background:#153a37ef;color:white;borde
 <aside><canvas id="map" width="208" height="160"></canvas></aside>
 <select aria-label="校內與沿街視角"><option disabled selected>校內與沿街視角</option></select><details id="help"><summary>操作說明</summary><p>WASD 或方向鍵移動，Q / E 左右轉向，Shift 快走，M 切換鳥瞰。拖曳畫面可環顧。觸控裝置可使用方向與轉向按鈕。</p></details><footer><button id="mode">鳥瞰</button><button>校門</button><button>操場</button><button>信義樓</button><button>仁愛樓</button><div id="hint">WASD 或方向鍵移動　·　Q / E 轉向　·　拖曳環顧　·　Shift 快走　·　M 切換鳥瞰</div></footer>
 <div id="pad"><button class="turn" aria-label="向左轉" data-k="KeyQ">↶</button><button aria-label="前進" data-k="KeyW">↑</button><button class="turn" aria-label="向右轉" data-k="KeyE">↷</button><br><button aria-label="向左移動" data-k="KeyA">←</button><button aria-label="後退" data-k="KeyS">↓</button><button aria-label="向右移動" data-k="KeyD">→</button></div>
+<style>
+#game-open{position:fixed;right:18px;top:200px;background:#ffda72;color:#18342e;font-weight:700}
+#game-dialog{box-sizing:border-box;width:min(1100px,96vw);max-width:96vw;max-height:96vh;overflow:auto;border:1px solid #75958a;border-radius:18px;background:#142f2c;color:#f5f3df;padding:18px;font:15px system-ui}
+#game-dialog::backdrop{background:#081b19d9}
+#game-dialog h2{margin:0;font-size:22px}#game-dialog p{line-height:1.5;margin:8px 0}
+#game-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#game-head h2{flex:1}
+#game-layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(210px,1fr);gap:16px;margin-top:12px}
+#game-board{display:block;width:100%;height:auto;border-radius:8px;touch-action:auto}
+#game-side{background:#203f39;padding:12px;border-radius:10px}
+#game-status{font-weight:700;color:#ffdb80}#game-message{min-height:2em}
+#game-log,#game-legend{font-size:12px;color:#c4d8ce}
+#game-dialog button{border:1px solid #78998c;background:#31534a;color:#fff5d7;min-height:36px}
+#game-dialog button:hover{background:#466c5d}
+#game-actions{display:flex;flex-wrap:wrap;gap:4px}
+#game-directions{display:flex;justify-content:center;flex-wrap:wrap;margin-top:8px}
+@media(max-width:750px){#game-open{top:18px;right:8px}#game-layout{grid-template-columns:1fr;gap:8px}#game-dialog{padding:10px}#game-side{padding:8px}}
+</style>
+<button id="game-open">校園冒險</button>
+<dialog id="game-dialog" aria-labelledby="game-title">
+ <div id="game-head"><h2 id="game-title">校園冒險｜課業突圍</h2><button id="game-new">重新開始</button><button id="game-close">返回漫遊</button></div>
+ <p>避開巡邏教官，找出唯一的化學講義，完成電梯與外送任務，最後到校門挑戰終點教官。</p>
+ <div id="game-layout">
+  <div>
+   <canvas id="game-board" aria-label="校園格狀冒險地圖，使用方向鍵或方向按鈕移動"></canvas>
+   <p id="game-legend">我＝玩家　教＝巡邏教官　查＝搜尋　補＝補給　卡＝電梯卡　梯＝電梯　餐＝外送　門＝終點。紅色格為目前教官視線範圍。地圖為遊戲示意。</p>
+   <div id="game-directions">
+    <button data-direction="left" aria-label="向左">←</button><button data-direction="up" aria-label="向上">↑</button><button data-direction="down" aria-label="向下">↓</button><button data-direction="right" aria-label="向右">→</button>
+   </div>
+  </div>
+  <section id="game-side">
+   <div id="game-status"></div><p id="game-message" role="status" aria-live="polite"></p>
+   <p id="game-nearby"></p><div id="game-actions"></div><p id="game-bag"></p>
+   <p>方向鍵 / WASD 移動，E 調查附近地點，F 躲藏一回合。每步巡邏教官會移動。對戰時選卡出牌或整理筆記恢復專注。</p>
+   <p id="game-log"></p>
+  </section>
+ </div>
+</dialog>
 <script src="campus.js"></script></html>

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {mountGame} from './game-ui.js'
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(69,1,.06,600),r=new T.WebGLRenderer({antialias:true})
 document.body.append(r.domElement)
 function resize(){r.setPixelRatio(Math.min(1.6,devicePixelRatio));r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -1056,6 +1057,7 @@ for(const [g,items] of batches){
 finish.capture(r,scene,windows)
 const mode=document.querySelector('#mode'),map=document.querySelector('#map').getContext('2d')
 let lookout=0,x=gate,z=77,yaw=0,pitch=.27,topView=false,drag,keys={}
+mountGame(()=>{keys={};drag=null})
 const overhead=new T.OrthographicCamera(-1,1,1,-1,.1,500)
 const labels=document.querySelector('#names')
 const tags=[...roofs.map(([name,l,t,b,e,n])=>[name,X((l+b)/2),n*3.7,Z((t+e)/2)]),['機踏車停車棚',74,8,7],['圖書館入口',30,1,-17]].map(([name,u,h,v])=>{
