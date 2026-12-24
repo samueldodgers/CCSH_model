@@ -1,6 +1,6 @@
 # 家齊高中校園漫遊 v0.21
 
-[迭代路線圖](knowledge/plan.md) · [建模經驗](knowledge/experience.md)
+[迭代路線圖](knowledge/plan.md) · [建模經驗](knowledge/experience.md) · [待確認決策](knowledge/decision.md)
 
 [開啟線上校園](https://timcsy.github.io/CCSH_model/)　·　[部署紀錄](https://github.com/timcsy/CCSH_model/actions/workflows/pages.yml)
 
